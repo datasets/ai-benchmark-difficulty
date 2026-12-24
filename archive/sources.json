@@ -10,6 +10,11 @@
       "url": "https://epoch.ai/data/eci_scores.csv",
       "bytes": 36104,
       "sha256": "5fbe0234de4145074489f2e4823dee65294bf0154bd82efa8d7f4ac5fc9de208"
+    },
+    "processed_data_for_eci.csv": {
+      "url": "https://epoch.ai/data/processed_data_for_eci.csv",
+      "bytes": 418219,
+      "sha256": "d70f644043647d96ff276aa06e7279b11c9a56ef419ea8c4e65c73776b947501"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "ai-benchmark-difficulty",
   "title": "AI Benchmark Difficulty Rankings",
-  "description": "Two years ago the best AI model could be expected to get half marks on 20 of these 59 tests. Now it is all 59. How hard each AI test is, on the same scale as the models' scores, and which model first reached it.",
+  "description": "The typical AI test released in 2026 is harder than any here from before 2025. How hard each of 59 AI tests is, on the same scale as the models' scores, with the best mark any model has got on it.",
   "status": "monitored",
   "keywords": [
     "AI benchmarks",
@@ -25,8 +25,12 @@
       "path": "https://epoch.ai/data/edi_scores.csv"
     },
     {
-      "title": "Epoch AI, ECI model scores (CSV), used for the first model to reach each test",
+      "title": "Epoch AI, ECI model scores (CSV), used for the first model at each level",
       "path": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+      "title": "Epoch AI, ECI benchmark results (CSV), used for the best marks",
+      "path": "https://epoch.ai/data/processed_data_for_eci.csv"
     },
     {
       "title": "Epoch AI, how the index is calculated",
@@ -85,7 +89,17 @@
           {
             "name": "first_model_date",
             "type": "date",
-            "description": "Release date of that model. Earlier than the test's own date where models could already manage it"
+            "description": "Release date of that model. Earlier than the test's own date where a high enough scorer already existed"
+          },
+          {
+            "name": "best_mark_percent",
+            "type": "number",
+            "description": "Best actual mark by any model in Epoch AI's results file, as a percentage of full marks after Epoch puts each test on a 0 to 100% scale"
+          },
+          {
+            "name": "best_mark_model",
+            "type": "string",
+            "description": "Model that got the best mark"
           }
         ],
         "primaryKey": [
@@ -152,8 +166,12 @@
                   "format": "%b %Y"
                 },
                 {
-                  "field": "first_model_at_level",
-                  "title": "First model at this level"
+                  "field": "best_mark_percent",
+                  "title": "Best mark so far (%)"
+                },
+                {
+                  "field": "best_mark_model",
+                  "title": "Got by"
                 }
               ]
             }
@@ -180,8 +198,8 @@
             ],
             "mark": {
               "type": "text",
-              "align": "left",
-              "dx": 8,
+              "align": "center",
+              "dy": 16,
               "fontSize": 11,
               "color": "#4b5563"
             },

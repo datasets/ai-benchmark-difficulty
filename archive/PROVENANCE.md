@@ -6,6 +6,7 @@ Publisher: Epoch AI. Retrieved 2026-12-24 with the User-Agent `DataHub (+https:/
 |---|---|---|
 | `edi_scores.csv` | https://epoch.ai/data/edi_scores.csv | `f70c3db214661a1f3e724c260eb9cbae99cd5586cf737d9c3ac36bdb18a8bdec` |
 | `eci_scores.csv` | https://epoch.ai/data/eci_scores.csv | `5fbe0234de4145074489f2e4823dee65294bf0154bd82efa8d7f4ac5fc9de208` |
+| `processed_data_for_eci.csv` | https://epoch.ai/data/processed_data_for_eci.csv | `d70f644043647d96ff276aa06e7279b11c9a56ef419ea8c4e65c73776b947501` |
 
 ## Licence
 
