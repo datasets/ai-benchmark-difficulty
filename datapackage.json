@@ -1,0 +1,229 @@
+{
+  "name": "ai-benchmark-difficulty",
+  "title": "AI Benchmark Difficulty Rankings",
+  "description": "Two years ago the best AI model could be expected to get half marks on 20 of these 59 tests. Now it is all 59. How hard each AI test is, on the same scale as the models' scores, and which model first reached it.",
+  "status": "monitored",
+  "keywords": [
+    "AI benchmarks",
+    "AI benchmark difficulty",
+    "hardest AI tests",
+    "LLM benchmarks list",
+    "AI evaluation data",
+    "benchmark saturation",
+    "Epoch AI"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Credit Epoch AI, 'Epoch Capabilities Index', https://epoch.ai/eci",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Epoch AI, benchmark difficulty and slopes (CSV)",
+      "path": "https://epoch.ai/data/edi_scores.csv"
+    },
+    {
+      "title": "Epoch AI, ECI model scores (CSV), used for the first model to reach each test",
+      "path": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+      "title": "Epoch AI, how the index is calculated",
+      "path": "https://epoch.ai/data/eci-documentation/methodology"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "maxLagDays": 90,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "benchmarks": {
+          "key": "benchmark",
+          "minRows": 55,
+          "maxKeyLoss": 0.1
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "path": "data/benchmarks.csv",
+      "name": "benchmarks",
+      "title": "Difficulty of each AI test",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "benchmark",
+            "type": "string",
+            "description": "Test, as Epoch AI names it"
+          },
+          {
+            "name": "release_date",
+            "type": "date",
+            "description": "Date the test was released"
+          },
+          {
+            "name": "difficulty",
+            "type": "number",
+            "description": "Difficulty on the Epoch Capabilities Index scale. A model whose score equals this is expected to get half marks"
+          },
+          {
+            "name": "slope",
+            "type": "number",
+            "description": "How sharply expected marks rise with a model's score. Higher means the test separates models over a narrower range"
+          },
+          {
+            "name": "first_model_at_level",
+            "type": "string",
+            "description": "Earliest-released model whose score is at or above the difficulty. Worked out by DataHub; it is an expectation, not a test result"
+          },
+          {
+            "name": "first_model_date",
+            "type": "date",
+            "description": "Release date of that model. Earlier than the test's own date where models could already manage it"
+          }
+        ],
+        "primaryKey": [
+          "benchmark"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "difficulty-by-release",
+      "title": "The typical new AI test of 2026 is harder than any here from before 2025",
+      "description": "Each dot is a test, placed by the date it came out and its difficulty. A model whose score equals the difficulty is expected to get half marks.",
+      "resources": [
+        "benchmarks"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "toDate(datum.release_date)",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.difficulty)",
+            "as": "v"
+          },
+          {
+            "calculate": "{'GSM8K':'GSM8K: primary school maths','HellaSwag':'HellaSwag: finish the sentence','GPQA diamond':'GPQA: PhD-level science','Remote Labor Index':'Remote Labor Index: freelance jobs'}[datum.benchmark] || ''",
+            "as": "label"
+          },
+          {
+            "calculate": "toDate(datum.first_model_date)",
+            "as": "fd"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 55,
+              "opacity": 0.75,
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "benchmark",
+                  "title": "Test"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Difficulty",
+                  "format": ".0f"
+                },
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Released",
+                  "format": "%b %Y"
+                },
+                {
+                  "field": "first_model_at_level",
+                  "title": "First model at this level"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -8,
+              "fontSize": 11,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.benchmark == 'MMLU'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "fontSize": 11,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "value": "MMLU: general knowledge"
+              }
+            }
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "scale": {
+              "domain": [
+                {
+                  "year": 2015
+                },
+                {
+                  "year": 2027
+                }
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 6
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "scale": {
+              "zero": false
+            },
+            "axis": {
+              "title": "Difficulty (points on the index)"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
