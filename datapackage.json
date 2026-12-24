@@ -198,8 +198,9 @@
             ],
             "mark": {
               "type": "text",
-              "align": "center",
-              "dy": 16,
+              "align": "left",
+              "dx": 8,
+              "dy": 0,
               "fontSize": 11,
               "color": "#4b5563"
             },
