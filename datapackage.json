@@ -218,15 +218,15 @@
             ],
             "mark": {
               "type": "text",
-              "align": "right",
-              "dx": 6,
-              "dy": 14,
+              "align": "left",
+              "dx": 8,
+              "dy": 3,
               "fontSize": 11,
               "color": "#4b5563"
             },
             "encoding": {
               "text": {
-                "value": "GSM8K: primary school maths"
+                "value": "GSM8K: school maths"
               }
             }
           },
