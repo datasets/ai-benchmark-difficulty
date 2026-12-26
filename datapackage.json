@@ -130,7 +130,7 @@
             "as": "v"
           },
           {
-            "calculate": "{'GSM8K':'GSM8K: primary school maths','HellaSwag':'HellaSwag: finish the sentence','GPQA diamond':'GPQA: PhD-level science','Remote Labor Index':'Remote Labor Index: freelance jobs'}[datum.benchmark] || ''",
+            "calculate": "{'GPQA diamond':'GPQA: PhD-level science','Remote Labor Index':'Remote Labor Index: freelance jobs'}[datum.benchmark] || ''",
             "as": "label"
           },
           {
@@ -207,6 +207,46 @@
             "encoding": {
               "text": {
                 "value": "MMLU: general knowledge"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.benchmark == 'GSM8K'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 6,
+              "dy": 14,
+              "fontSize": 11,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "value": "GSM8K: primary school maths"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.benchmark == 'HellaSwag'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": -4,
+              "dy": -13,
+              "fontSize": 11,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "value": "HellaSwag: finish the sentence"
               }
             }
           }
